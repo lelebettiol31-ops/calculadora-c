@@ -1,0 +1,74 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <assert.h>
+
+int multiplicar(int a, int b) {
+    int resultado = 0;
+    int positivo = 1;
+
+    if (b < 0) {
+        b = -b;
+        positivo = -1;
+    }
+
+    for (int i = 0; i < b; i++) {
+        resultado += a;
+    }
+
+    return resultado * positivo;
+}
+
+#ifdef TESTE   // ← se compilar com -DTESTE, roda os testes
+
+void testar(int a, int b) {
+    int esperado = a * b;
+    int obtido = multiplicar(a, b);
+
+    printf("Testando %d * %d = %d\n", a, b, obtido);
+    assert(esperado == obtido);
+}
+
+int main() {
+    testar(2, 0);
+    testar(3, 6);
+    testar(42, 64);
+
+    printf("Todos os testes passaram!\n");
+    return 0;
+}
+
+#else   // ← caso contrário, roda a calculadora
+
+int main() {
+    int opcao;
+    int num1, num2;
+    char continuar;
+
+    do {
+        printf("\nEscolha uma opcao:\n");
+        printf("1 - Soma\n");
+        printf("2 - Subtracao\n");
+        printf("3 - Divisao\n");
+        printf("4 - Multiplicacao\n");
+        printf("Opcao: ");
+        scanf("%d", &opcao);
+
+        if (opcao != 4) {
+            printf("Opcao indisponivel\n");
+        } else {
+            printf("Digite dois numeros inteiros:\n");
+            scanf("%d %d", &num1, &num2);
+
+            int resultado = multiplicar(num1, num2);
+            printf("Resultado: %d\n", resultado);
+        }
+
+        printf("Deseja continuar? (s/n): ");
+        scanf(" %c", &continuar);
+
+    } while (continuar == 's' || continuar == 'S');
+
+    return 0;
+}
+
+#endif
